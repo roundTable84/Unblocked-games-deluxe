@@ -43,5 +43,14 @@
     "description": "Dash down busy subway tracks, dodge oncoming trains, and collect coins on a hoverboard.",
     "thumbnail": "./assets/aistudio/image_470ef6a8.png",
     "iframe": "<iframe src=\"./games/subway-surfers/index.html\" title=\"Subway Surfers\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "hollow-knight",
+    "title": "Hollow Knight",
+    "category": "Action",
+    "controls": "WASD / Arrow Keys + J / K / L",
+    "description": "Explore a vast ruined kingdom of insects and heroes, master skills, and fight tainted beasts in this atmospheric masterpiece.",
+    "thumbnail": "./assets/aistudio/image_57328b1b.png",
+    "iframe": "<iframe src=\"./games/hollow-knight/index.html\" title=\"Hollow Knight\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
