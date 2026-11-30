@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#2d3331" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Paper.io 2</title>
+    <base href="https://cdn.jsdelivr.net/gh/234sd4w5w45wers5tr-645758574456456/435345345346@main/" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style3.css" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #11151e;
+      }
+      #game {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game">
+      <canvas class="fadein" id="view" width="922" height="888"></canvas>
+      <div id="ui_overlay"></div>
+      <div id="ui" class="">
+        <div id="left_side"></div>
+        <div class="uibox">
+          <div class="logo"><img src="images/logo.png" alt="Paper.io 2" /></div>
+          <div class="tips"><div class="tip">Bite enemy tails but don't let them bite yours!</div></div>
+          <form class="play">
+            <input type="text" id="nick" name="nick" autocomplete="off" placeholder="Your name" maxlength="12" />
+            <button id="play" name="play" class="yellow" type="button">PLAY</button>
+          </form>
+        </div>
+      </div>
+      <div id="footer">
+        <ul id="lng">
+          <li class="active">EN</li>
+          <li class="">RU</li>
+          <li class="">TR</li>
+          <li class="">SP</li>
+          <li class="">FR</li>
+          <li class="">NL</li>
+          <li class="">PT</li>
+          <li class="">DE</li>
+          <li class="">IT</li>
+        </ul>
+      </div>
+      <div id="overlay"></div>
+    </div>
+    <div id="imaContainer" style="position: absolute; z-index: 10000; top: 0px; left: 0px; width: 100%; height: 100%; background-color: rgb(0, 0, 0); visibility: hidden; overflow: hidden;"><video id="imaVideo"></video></div>
+
+    <script type="text/javascript" src="js/window.js"></script>
+    <script type="text/javascript" src="js/loader.js"></script>
+    <script type="text/javascript" src="js/app-new-gm.js"></script>
+    <script>
+      // Auto-click / trigger play helper if needed or let user interact
+      window.addEventListener('DOMContentLoaded', () => {
+        const playBtn = document.getElementById('play');
+        if (playBtn) {
+          playBtn.addEventListener('click', (e) => {
+            // Ensure nick is populated
+            const nickInput = document.getElementById('nick');
+            if (nickInput && !nickInput.value.trim()) {
+              nickInput.value = 'Player';
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

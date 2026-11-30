@@ -52,5 +52,14 @@
     "description": "Explore a vast ruined kingdom of insects and heroes, master skills, and fight tainted beasts in this atmospheric masterpiece.",
     "thumbnail": "./assets/aistudio/image_57328b1b.png",
     "iframe": "<iframe src=\"./games/hollow-knight/index.html\" title=\"Hollow Knight\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "paper-io-2",
+    "title": "Paper.io 2",
+    "category": "Arcade",
+    "controls": "Mouse / Touch or Arrow Keys",
+    "description": "Capture new territory and conquer the paper world while protecting your tail from rival players.",
+    "thumbnail": "./assets/aistudio/image_cf748200.png",
+    "iframe": "<iframe src=\"./games/paper-io-2/index.html\" title=\"Paper.io 2\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
