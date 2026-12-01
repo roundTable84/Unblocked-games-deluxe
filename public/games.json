@@ -68,7 +68,7 @@
     "category": "Arcade",
     "controls": "Click / Hold or Spacebar",
     "description": "Time every drift around sharp floating corners and narrow ramps without falling off the edge.",
-    "thumbnail": "./assets/aistudio/image_866c619e.png",
+    "thumbnail": "./assets/aistudio/image_0e34071f.png",
     "iframe": "<iframe src=\"./games/drift-boss/index.html\" title=\"Drift Boss\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   },
   {
@@ -77,16 +77,7 @@
     "category": "Action",
     "controls": "Arrow Keys / WASD + Space",
     "description": "Sprint, jump, and rotate gravity across floating space tunnels in this classic endless runner.",
-    "thumbnail": "",
+    "thumbnail": "./assets/aistudio/image_56a929a1.png",
     "iframe": "<iframe src=\"./games/run-3/index.html\" title=\"Run 3\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
-  },
-  {
-    "id": "geometry-dash",
-    "title": "Geometry Dash",
-    "category": "Arcade",
-    "controls": "Click / Spacebar / Up Arrow",
-    "description": "Jump and fly your way through danger in this rhythm-based action platformer.",
-    "thumbnail": "",
-    "iframe": "<iframe src=\"./games/geometry-dash/index.html\" title=\"Geometry Dash\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
