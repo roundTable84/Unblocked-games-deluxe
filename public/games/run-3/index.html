@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Run 3</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #game,
+      ruffle-player {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <script src="https://cdn.jsdelivr.net/gh/u-cvlassrom-y/google@main/ruffle.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const ruffle = window.RufflePlayer.newest();
+        const player = ruffle.createPlayer();
+        player.style.width = '100%';
+        player.style.height = '100%';
+        document.getElementById('game').appendChild(player);
+        player.load(
+          'https://cdn.jsdelivr.net/gh/coleward50/totally-ixl@81b038c28c4cea70a7295df5db4400c5f94fadf9/swf/run3SWF.swf'
+        );
+      });
+    </script>
+  </body>
+</html>
