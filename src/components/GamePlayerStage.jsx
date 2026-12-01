@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
+  ExternalLink,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -74,6 +75,19 @@ export function GamePlayerStage({ game, onBack }) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {parsed.valid && parsed.attrs?.src && (
+            <a
+              href={parsed.attrs.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open game in new tab"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2D3548] bg-[#1D222E] px-3 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-[#252C3B] whitespace-nowrap cursor-pointer"
+            >
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Open In New Tab</span>
+            </a>
+          )}
+
           <button
             type="button"
             onClick={handleReload}
