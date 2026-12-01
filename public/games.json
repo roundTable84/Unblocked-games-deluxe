@@ -61,5 +61,14 @@
     "description": "Capture new territory and conquer the paper world while protecting your tail from rival players.",
     "thumbnail": "./assets/aistudio/image_cf748200.png",
     "iframe": "<iframe src=\"./games/paper-io-2/index.html\" title=\"Paper.io 2\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "drift-boss",
+    "title": "Drift Boss",
+    "category": "Arcade",
+    "controls": "Click / Hold or Spacebar",
+    "description": "Time every drift around sharp floating corners and narrow ramps without falling off the edge.",
+    "thumbnail": "./assets/aistudio/image_866c619e.png",
+    "iframe": "<iframe src=\"./games/drift-boss/index.html\" title=\"Drift Boss\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
