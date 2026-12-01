@@ -88,5 +88,14 @@
     "description": "Take orders, bake delicious pizzas, and satisfy hungry customers in Papa Louie's classic pizzeria.",
     "thumbnail": "./assets/aistudio/image_14696512.png",
     "iframe": "<iframe src=\"./games/papaspizzeria/index.html\" title=\"Papa's Pizzeria\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "papas-scooperia",
+    "title": "Papa's Scooperia",
+    "category": "Strategy",
+    "controls": "Mouse",
+    "description": "Bake warm cookies, scoop towering ice cream sundaes, and serve eager customers in Papa Louie's dessert shop.",
+    "thumbnail": "./assets/aistudio/image_90fdd101.png",
+    "iframe": "<iframe src=\"./games/papasscooperia/index.html\" title=\"Papa's Scooperia\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
