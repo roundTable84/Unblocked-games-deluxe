@@ -7,7 +7,7 @@
   style.textContent = `
     body { margin: 0; min-height: 100vh; font-size: 90%; background: linear-gradient(rgba(11, 14, 23, 0.35), rgba(11, 14, 23, 0.4)), url('./public/assets/aistudio/978570_9108268c.jpg') center / cover no-repeat fixed #0F1117; color: #F4F4F5; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
     .ra-header { border-bottom: 1px solid rgba(37, 43, 59, 0.85); background: rgba(15, 17, 23, 0.82); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20; }
-    .ra-wrap { max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+    .ra-wrap { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
     .ra-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
     .ra-brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 18px; font-weight: 700; color: #F4F4F5; text-decoration: none; }
     .ra-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #FF5A36; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; line-height: 1.2; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -16,10 +16,10 @@
     .ra-btn-sec:hover { background: #252C3B; }
     .ra-main { padding: 32px 0; }
     .ra-empty { background: #161A23; border: 1px solid #252B3B; border-radius: 12px; padding: 48px 24px; text-align: center; }
-    .ra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .ra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
     .ra-card { background: #161A23; border: 1px solid #252B3B; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .ra-card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
-    .ra-title { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #F4F4F5; }
+    .ra-card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+    .ra-title { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #F4F4F5; }
     .ra-desc { margin: 0; font-size: 14px; color: #A1A1AA; line-height: 1.5; }
     .ra-player-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #161A23; border: 1px solid #252B3B; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
     .ra-player-left, .ra-player-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

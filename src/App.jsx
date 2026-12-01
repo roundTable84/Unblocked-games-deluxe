@@ -184,7 +184,7 @@ export default function App() {
         onGoHome={() => selectGame(null)}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-[1400px] flex-1 px-4 py-8 sm:px-6">
         {loading ? (
           <div className="h-48 animate-pulse rounded-xl bg-[#161A23]" aria-busy="true" />
         ) : loadError ? (
@@ -227,7 +227,7 @@ export default function App() {
         ) : (
           <div
             data-testid="game-grid"
-            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
           >
             {allGames.map((game) => (
               <GameCard

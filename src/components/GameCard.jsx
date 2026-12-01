@@ -25,9 +25,9 @@ export function GameCard({ game, onPlay, onRemoveCustom }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-        <div className="space-y-1.5">
-          <h3 className="font-display text-lg font-semibold leading-snug text-[#F4F4F5]">
+      <div className="flex flex-1 flex-col justify-between gap-3.5 p-4">
+        <div className="space-y-1">
+          <h3 className="font-display text-base font-semibold leading-snug text-[#F4F4F5]">
             {game.title}
           </h3>
           <p className="text-xs text-[#A1A1AA]">
