@@ -79,5 +79,14 @@
     "description": "Sprint, jump, and rotate gravity across floating space tunnels in this classic endless runner.",
     "thumbnail": "./assets/aistudio/image_56a929a1.png",
     "iframe": "<iframe src=\"./games/run-3/index.html\" title=\"Run 3\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "papas-pizzeria",
+    "title": "Papa's Pizzeria",
+    "category": "Strategy",
+    "controls": "Mouse",
+    "description": "Take orders, bake delicious pizzas, and satisfy hungry customers in Papa Louie's classic pizzeria.",
+    "thumbnail": "./assets/aistudio/image_14696512.png",
+    "iframe": "<iframe src=\"./games/papaspizzeria/index.html\" title=\"Papa's Pizzeria\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
