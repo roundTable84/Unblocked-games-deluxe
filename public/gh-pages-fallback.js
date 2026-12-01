@@ -10,9 +10,9 @@
     .ra-wrap { max-width: 1152px; margin: 0 auto; padding: 0 20px; }
     .ra-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
     .ra-brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 18px; font-weight: 700; color: #F4F4F5; text-decoration: none; }
-    .ra-btn { background: #FF5A36; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .ra-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #FF5A36; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; font-family: inherit; line-height: 1.2; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .ra-btn:hover { background: #ff6d4d; }
-    .ra-btn-sec { background: #1D222E; color: #E4E4E7; border: 1px solid #2D3548; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .ra-btn-sec { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #1D222E; color: #E4E4E7; border: 1px solid #2D3548; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; font-family: inherit; line-height: 1.2; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .ra-btn-sec:hover { background: #252C3B; }
     .ra-main { padding: 32px 0; }
     .ra-empty { background: #161A23; border: 1px solid #252B3B; border-radius: 12px; padding: 48px 24px; text-align: center; }
@@ -22,7 +22,7 @@
     .ra-title { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #F4F4F5; }
     .ra-desc { margin: 0; font-size: 14px; color: #A1A1AA; line-height: 1.5; }
     .ra-player-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #161A23; border: 1px solid #252B3B; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
-    .ra-player-left, .ra-player-actions { display: flex; align-items: center; gap: 12px; }
+    .ra-player-left, .ra-player-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ra-frame-box { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 76vh; background: #0B0D13; border: 1px solid #252B3B; border-radius: 12px; overflow: hidden; }
     .ra-frame-box.ra-expanded { position: fixed; inset: 0; z-index: 60; width: 100vw; height: 100vh; max-height: none; aspect-ratio: auto; border-radius: 0; border: none; }
     .ra-frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -87,8 +87,22 @@
       title.textContent = activeGame.title;
       left.append(backBtn, title);
 
+      const src = extractSrc(activeGame.iframe);
+
       const actions = document.createElement('div');
       actions.className = 'ra-player-actions';
+
+      if (src) {
+        const newTabLink = document.createElement('a');
+        newTabLink.href = src;
+        newTabLink.target = '_blank';
+        newTabLink.rel = 'noopener noreferrer';
+        newTabLink.className = 'ra-btn-sec';
+        newTabLink.setAttribute('aria-label', 'Open game in new tab');
+        newTabLink.innerHTML =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open In New Tab</span>';
+        actions.appendChild(newTabLink);
+      }
 
       const reloadBtn = document.createElement('button');
       reloadBtn.type = 'button';
@@ -106,7 +120,6 @@
       const box = document.createElement('div');
       box.className = 'ra-frame-box' + (expanded ? ' ra-expanded' : '');
       const iframe = document.createElement('iframe');
-      const src = extractSrc(activeGame.iframe);
       iframe.src = src;
       iframe.title = activeGame.title;
       iframe.allow = 'fullscreen; autoplay';
