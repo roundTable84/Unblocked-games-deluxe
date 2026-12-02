@@ -5,6 +5,7 @@ import {
   filterGames,
   isSafeIframeSrc,
   parseIframeEntry,
+  resolveRuntimeIframeSrc,
   serializeCatalogJson,
   validateNewGameInput,
   withCacheBuster,
@@ -127,4 +128,19 @@ test('serializeCatalogJson strips internal isCustom flag', () => {
 test('withCacheBuster appends cache-busting parameter cleanly', () => {
   assert.equal(withCacheBuster('./games.json', 12345), './games.json?v=12345');
   assert.equal(withCacheBuster('./games.json?foo=1', 'abc'), './games.json?foo=1&v=abc');
+});
+
+test('resolveRuntimeIframeSrc cache-busts relative local game URLs only', () => {
+  assert.equal(
+    resolveRuntimeIframeSrc('./games/run-3/index.html', 99),
+    './games/run-3/index.html?v=99'
+  );
+  assert.equal(
+    resolveRuntimeIframeSrc('/games/run-3/index.html', 'abc'),
+    '/games/run-3/index.html?v=abc'
+  );
+  assert.equal(
+    resolveRuntimeIframeSrc('https://example.com/embed/game', 99),
+    'https://example.com/embed/game'
+  );
 });

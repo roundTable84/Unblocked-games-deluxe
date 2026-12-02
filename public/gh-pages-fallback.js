@@ -119,8 +119,15 @@
 
       const box = document.createElement('div');
       box.className = 'ra-frame-box' + (expanded ? ' ra-expanded' : '');
+      const withBust = (u) => {
+        if (!u) return u;
+        if (u.startsWith('./') || u.startsWith('/') || u.startsWith('../')) {
+          return u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now();
+        }
+        return u;
+      };
       const iframe = document.createElement('iframe');
-      iframe.src = src;
+      iframe.src = withBust(src);
       iframe.title = activeGame.title;
       iframe.allow = 'fullscreen; autoplay';
       iframe.allowFullscreen = true;
@@ -128,7 +135,7 @@
       box.appendChild(iframe);
 
       reloadBtn.onclick = () => {
-        iframe.src = src;
+        iframe.src = withBust(src);
       };
 
       fsBtn.onclick = async () => {

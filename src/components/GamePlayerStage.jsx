@@ -7,7 +7,7 @@ import {
   Minimize2,
   RotateCcw,
 } from 'lucide-react';
-import { parseIframeEntry } from '../utils/iframeCatalog.js';
+import { parseIframeEntry, resolveRuntimeIframeSrc } from '../utils/iframeCatalog.js';
 
 export function GamePlayerStage({ game, onBack }) {
   const stageContainerRef = useRef(null);
@@ -17,6 +17,10 @@ export function GamePlayerStage({ game, onBack }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const parsed = useMemo(() => parseIframeEntry(game.iframe, game.title), [game.iframe, game.title]);
+  const runtimeIframeSrc = useMemo(() => {
+    if (!parsed.valid || !parsed.attrs?.src) return '';
+    return resolveRuntimeIframeSrc(parsed.attrs.src, `${Date.now()}-${reloadNonce}`);
+  }, [parsed, game.id, reloadNonce]);
 
   useEffect(() => {
     setIframeLoaded(false);
@@ -152,7 +156,7 @@ export function GamePlayerStage({ game, onBack }) {
             <iframe
               key={`${game.id}-${reloadNonce}`}
               ref={iframeRef}
-              src={parsed.attrs.src}
+              src={runtimeIframeSrc}
               title={parsed.attrs.title}
               allow={parsed.attrs.allow}
               allowFullScreen

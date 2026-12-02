@@ -179,3 +179,12 @@ export function withCacheBuster(url, cacheKey = Date.now()) {
   const separator = String(url).includes('?') ? '&' : '?';
   return `${url}${separator}v=${encodeURIComponent(String(cacheKey))}`;
 }
+
+export function resolveRuntimeIframeSrc(rawSrc, cacheKey = Date.now()) {
+  const trimmed = String(rawSrc || '').trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('./') || trimmed.startsWith('/') || trimmed.startsWith('../')) {
+    return withCacheBuster(trimmed, cacheKey);
+  }
+  return trimmed;
+}
