@@ -25,29 +25,29 @@ export function GameCard({ game, onPlay, onRemoveCustom }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-3.5 p-4">
+      <div className="flex flex-1 flex-col justify-between gap-2.5 p-3">
         <div className="space-y-1">
-          <h3 className="font-display text-base font-semibold leading-snug text-[#F4F4F5]">
+          <h3 className="font-display text-[15px] font-semibold leading-snug text-[#F4F4F5]">
             {game.title}
           </h3>
-          <p className="text-xs text-[#A1A1AA]">
+          <p className="text-[11px] text-[#A1A1AA]">
             <span>{game.category}</span>
             <span className="mx-1.5" aria-hidden="true">·</span>
             <span>{game.controls}</span>
           </p>
-          <p className="line-clamp-2 pt-1 text-sm leading-relaxed text-[#A1A1AA]">
+          <p className="line-clamp-2 pt-0.5 text-xs leading-relaxed text-[#A1A1AA]">
             {game.description}
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-1">
+        <div className="flex items-center justify-between gap-2 pt-0.5">
           <button
             type="button"
             onClick={() => onPlay(game)}
             aria-label={`Play ${game.title}`}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#FF5A36] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#ff6d4d] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A36]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF5A36] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#ff6d4d] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A36]"
           >
-            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            <Play className="h-3 w-3 fill-current" aria-hidden="true" />
             <span>Play</span>
           </button>
 
@@ -56,9 +56,9 @@ export function GameCard({ game, onPlay, onRemoveCustom }) {
               type="button"
               onClick={() => onRemoveCustom(game.id)}
               aria-label={`Delete custom game ${game.title}`}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#2D3548] bg-[#1D222E] text-[#A1A1AA] transition-colors hover:border-red-500/50 hover:text-red-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A36]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#2D3548] bg-[#1D222E] text-[#A1A1AA] transition-colors hover:border-red-500/50 hover:text-red-400 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A36]"
             >
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
