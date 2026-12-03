@@ -97,5 +97,14 @@
     "description": "Bake warm cookies, scoop towering ice cream sundaes, and serve eager customers in Papa Louie's dessert shop.",
     "thumbnail": "./assets/aistudio/image_90fdd101.png",
     "iframe": "<iframe src=\"./games/papasscooperia/index.html\" title=\"Papa's Scooperia\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "buckshot-roulette",
+    "title": "Buckshot Roulette",
+    "category": "Strategy",
+    "controls": "Mouse",
+    "description": "Face the Dealer in a high-stakes tabletop game of 12-gauge chance using tactical items and nerve.",
+    "thumbnail": "./assets/aistudio/image_6cf13844.png",
+    "iframe": "<iframe src=\"./games/buckshot-roulette/index.html\" title=\"Buckshot Roulette\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
   }
 ]
