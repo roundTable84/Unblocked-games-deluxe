@@ -106,5 +106,14 @@
     "description": "Face the Dealer in a high-stakes tabletop game of 12-gauge chance using tactical items and nerve.",
     "thumbnail": "./assets/aistudio/image_6cf13844.png",
     "iframe": "<iframe src=\"./games/buckshot-roulette/index.html\" title=\"Buckshot Roulette\" allow=\"fullscreen; autoplay\" loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "ultrakill",
+    "title": "ULTRAKILL (Demo)",
+    "category": "Action",
+    "controls": "WASD + Mouse · Space / Shift",
+    "description": "Blast through relentless waves of machines and demons in this fast-paced retro movement shooter.",
+    "thumbnail": "./assets/aistudio/image_64e3c538.png",
+    "iframe": "<iframe src=\"./games/ultrakill/index.html\" title=\"ULTRAKILL (Demo)\" allow=\"fullscreen; autoplay; pointer-lock; gamepad\" loading=\"lazy\"></iframe>"
   }
 ]
