@@ -237,11 +237,20 @@
           : fetch(`./games.json?v=${bust}`, { cache: 'no-store' }).then((r) => r.json())
       )
       .then((data) => {
-        games = Array.isArray(data) ? data : [];
+        const nextGames = Array.isArray(data) ? data : [];
+        const prevSerialized = JSON.stringify(games);
+        const nextSerialized = JSON.stringify(nextGames);
+        games = nextGames;
         if (activeGame) {
-          activeGame = games.find((g) => g.id === activeGame.id) || activeGame;
+          const updated = games.find((g) => g.id === activeGame.id);
+          if (updated && JSON.stringify(updated) === JSON.stringify(activeGame)) {
+            return;
+          }
+          activeGame = updated || activeGame;
         }
-        render();
+        if (prevSerialized !== nextSerialized || !activeGame) {
+          render();
+        }
       })
       .catch(() => {
         root.innerHTML = '<p style="padding:32px;color:#A1A1AA">Unable to load games.json catalog.</p>';

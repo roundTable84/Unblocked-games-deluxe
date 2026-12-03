@@ -15,134 +15,271 @@
         margin: 0;
         padding: 0;
         overflow: hidden;
-        background: #231f20;
+        background: #002b50;
       }
     </style>
-    <script src="4399.ss.js"></script>
     <script>
-      window.config = {
-        loader: "unity",
-        debug: false,
-        maxRatio: 16 / 9,
-        minRatio: 9 / 16,
-        title: "Subway Surfers: Mexico",
-        unityVersion: "2019.1.18f1",
-        unityWebglBuildUrl: "Mexico3.json",
-        fileSize: 26,
-        cachedDecompressedFileSizes: {
-          "Mexico3.asm.framework.unityweb": 468854,
-          "Mexico3.wasm.framework.unityweb": 461752,
-          "Mexico3.asm.memory.unityweb": 3571439,
-          "Mexico3.wasm.code.unityweb": 26475089,
-          "Mexico3.data.unityweb": 28424271,
-          "Mexico3.asm.code.unityweb": 67572966,
-        },
-      };
-      window.mergedBlobUrls = {};
-      window.assetsReady = false;
-
-      async function mergeSplitFile(fileUrlBase, numParts = 2) {
-        const partUrls = Array.from(
-          { length: numParts },
-          (_, i) => `${fileUrlBase}.part${i + 1}`
-        );
-
-        try {
-          const responses = await Promise.all(partUrls.map((url) => fetch(url)));
-
-          if (responses.some((r) => !r.ok)) {
-            return null;
-          }
-
-          const parts = await Promise.all(responses.map((r) => r.arrayBuffer()));
-
-          const combinedBlob = new Blob(parts, {
-            type: "application/octet-stream",
-          });
-
-          return URL.createObjectURL(combinedBlob);
-        } catch (error) {
-          return null;
-        }
-      }
-
-      function setupXHRInterceptor() {
-        if (window.xhrInterceptorInstalled) {
-          return;
+      (function () {
+        // Guard Web Storage in nested / third-party iframes so Poki SDK & Unity never throw SecurityError
+        function createMemoryStorage() {
+          var store = Object.create(null);
+          return {
+            get length() {
+              return Object.keys(store).length;
+            },
+            key: function (i) {
+              var keys = Object.keys(store);
+              return i >= 0 && i < keys.length ? keys[i] : null;
+            },
+            getItem: function (k) {
+              var key = String(k);
+              return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null;
+            },
+            setItem: function (k, v) {
+              store[String(k)] = String(v);
+            },
+            removeItem: function (k) {
+              delete store[String(k)];
+            },
+            clear: function () {
+              store = Object.create(null);
+            },
+          };
         }
 
-        const originalOpen = XMLHttpRequest.prototype.open;
-        const originalSend = XMLHttpRequest.prototype.send;
-
-        XMLHttpRequest.prototype.open = function (method, url, ...args) {
-          this._url = url;
-          this._method = method;
-          this._args = args;
-
-          let finalUrl = url;
-          for (const [filename, blobUrl] of Object.entries(
-            window.mergedBlobUrls
-          )) {
-            if (url.includes(filename)) {
-              finalUrl = blobUrl;
-              break;
+        ['localStorage', 'sessionStorage'].forEach(function (name) {
+          try {
+            var s = window[name];
+            var probe = '__ss_probe__';
+            s.setItem(probe, '1');
+            s.removeItem(probe);
+          } catch (e) {
+            try {
+              Object.defineProperty(window, name, {
+                configurable: true,
+                value: createMemoryStorage(),
+              });
+            } catch (_) {
+              // Ignore if non-configurable
             }
           }
+        });
 
-          return originalOpen.call(this, method, finalUrl, ...args);
+        window.__pageLoadFired = document.readyState === 'complete';
+        window.addEventListener('load', function () {
+          window.__pageLoadFired = true;
+        });
+
+        window.config = {
+          loader: 'unity',
+          debug: false,
+          maxRatio: 16 / 9,
+          minRatio: 9 / 16,
+          title: 'Subway Surfers: Mexico',
+          unityVersion: '2019.1.18f1',
+          unityWebglBuildUrl: 'Mexico3.json',
+          fileSize: 26,
+          cachedDecompressedFileSizes: {
+            'Mexico3.asm.framework.unityweb': 468854,
+            'Mexico3.wasm.framework.unityweb': 461752,
+            'Mexico3.asm.memory.unityweb': 3571439,
+            'Mexico3.wasm.code.unityweb': 26475089,
+            'Mexico3.data.unityweb': 28424271,
+            'Mexico3.asm.code.unityweb': 67572966,
+          },
         };
 
-        XMLHttpRequest.prototype.send = function (...args) {
-          const xhr = this;
+        window.mergedBlobUrls = {};
+        window.assetsReady = false;
+        window.assetsPrepared = false;
 
-          if (!window.assetsReady) {
-            const checkReady = setInterval(() => {
-              if (window.assetsReady) {
-                clearInterval(checkReady);
-                originalSend.apply(xhr, args);
-              }
-            }, 50);
+        function resolveMergedUrl(url) {
+          var str = String(url || '');
+          for (var filename in window.mergedBlobUrls) {
+            if (
+              Object.prototype.hasOwnProperty.call(window.mergedBlobUrls, filename) &&
+              str.indexOf(filename) !== -1
+            ) {
+              return window.mergedBlobUrls[filename];
+            }
+          }
+          return str;
+        }
+
+        function setupXHRInterceptor() {
+          if (window.xhrInterceptorInstalled) {
             return;
           }
 
-          return originalSend.apply(this, args);
-        };
+          var originalOpen = XMLHttpRequest.prototype.open;
+          var originalSend = XMLHttpRequest.prototype.send;
 
-        window.xhrInterceptorInstalled = true;
-      }
+          XMLHttpRequest.prototype.open = function (method, url) {
+            var rest = Array.prototype.slice.call(arguments, 2);
+            var rawUrl = String(url || '');
+            var resolvedUrl = resolveMergedUrl(rawUrl);
 
-      async function prepareGameAssets() {
-        try {
-          window.assetsReady = false;
-          delete window.xhrInterceptorInstalled;
-          window.mergedBlobUrls = {};
+            this._ssOpenMeta = {
+              method: method,
+              rawUrl: rawUrl,
+              openedUrl: resolvedUrl,
+              rest: rest,
+            };
 
-          setupXHRInterceptor();
+            return originalOpen.apply(this, [method, resolvedUrl].concat(rest));
+          };
 
-          const filesToMerge = [
-            "Mexico3.data.unityweb",
-            "Mexico3.wasm.code.unityweb",
-          ];
+          XMLHttpRequest.prototype.send = function () {
+            var xhr = this;
+            var sendArgs = Array.prototype.slice.call(arguments);
 
-          for (const filename of filesToMerge) {
-            const blobUrl = await mergeSplitFile(filename, 2);
-            if (blobUrl) {
-              window.mergedBlobUrls[filename] = blobUrl;
+            function dispatch() {
+              var meta = xhr._ssOpenMeta;
+              if (meta && String(meta.method || '').toUpperCase() === 'GET') {
+                var latestUrl = resolveMergedUrl(meta.rawUrl);
+                if (latestUrl !== meta.openedUrl) {
+                  var savedResponseType = xhr.responseType;
+                  var savedWithCredentials = xhr.withCredentials;
+                  var savedTimeout = xhr.timeout;
+                  originalOpen.apply(xhr, [meta.method, latestUrl].concat(meta.rest));
+                  if (savedResponseType) xhr.responseType = savedResponseType;
+                  if (savedWithCredentials) xhr.withCredentials = savedWithCredentials;
+                  if (savedTimeout) xhr.timeout = savedTimeout;
+                  meta.openedUrl = latestUrl;
+                }
+              }
+              return originalSend.apply(xhr, sendArgs);
             }
-          }
 
-          window.assetsPrepared = true;
-          window.assetsReady = true;
-        } catch (error) {
-          window.assetsPrepared = false;
-          window.assetsReady = true;
+            if (!window.assetsReady && window.__assetsReadyPromise) {
+              window.__assetsReadyPromise.then(dispatch, dispatch);
+              return;
+            }
+
+            return dispatch();
+          };
+
+          window.xhrInterceptorInstalled = true;
         }
-      }
 
-      prepareGameAssets();
+        setupXHRInterceptor();
+
+        async function mergeSplitFile(fileUrlBase, numParts) {
+          var partUrls = Array.from({ length: numParts }, function (_, i) {
+            return fileUrlBase + '.part' + (i + 1);
+          });
+
+          try {
+            var responses = await Promise.all(
+              partUrls.map(function (url) {
+                return fetch(url);
+              })
+            );
+
+            if (
+              responses.some(function (r) {
+                return !r.ok;
+              })
+            ) {
+              return null;
+            }
+
+            var parts = await Promise.all(
+              responses.map(function (r) {
+                return r.arrayBuffer();
+              })
+            );
+
+            var combinedBlob = new Blob(parts, {
+              type: 'application/octet-stream',
+            });
+
+            return URL.createObjectURL(combinedBlob);
+          } catch (error) {
+            return null;
+          }
+        }
+
+        window.__assetsReadyPromise = (async function prepareGameAssets() {
+          try {
+            var filesToMerge = [
+              'Mexico3.data.unityweb',
+              'Mexico3.wasm.code.unityweb',
+            ];
+
+            var results = await Promise.all(
+              filesToMerge.map(async function (filename) {
+                var blobUrl = await mergeSplitFile(filename, 2);
+                return [filename, blobUrl];
+              })
+            );
+
+            results.forEach(function (pair) {
+              if (pair[1]) {
+                window.mergedBlobUrls[pair[0]] = pair[1];
+              }
+            });
+
+            window.assetsPrepared = true;
+          } catch (error) {
+            window.assetsPrepared = false;
+          } finally {
+            window.assetsReady = true;
+          }
+        })();
+      })();
     </script>
+    <script src="4399.ss.js"></script>
   </head>
   <body>
-    <script src="master-loader.js"></script>
+    <script>
+      (function () {
+        var startedBoot = false;
+
+        function watchUnityOnload(prevHandler) {
+          var triggered = false;
+          var timer = setInterval(function () {
+            if (triggered) {
+              clearInterval(timer);
+              return;
+            }
+            if (
+              (window.__pageLoadFired || document.readyState === 'complete') &&
+              typeof window.onload === 'function' &&
+              window.onload !== prevHandler
+            ) {
+              triggered = true;
+              clearInterval(timer);
+              try {
+                window.onload(new Event('load'));
+              } catch (err) {
+                console.error(err);
+              }
+            }
+          }, 25);
+
+          setTimeout(function () {
+            clearInterval(timer);
+          }, 30000);
+        }
+
+        function bootLoader() {
+          if (startedBoot) return;
+          startedBoot = true;
+          var prevOnload = window.onload;
+          watchUnityOnload(prevOnload);
+
+          var script = document.createElement('script');
+          script.src = 'master-loader.js';
+          document.body.appendChild(script);
+        }
+
+        if (window.__assetsReadyPromise) {
+          window.__assetsReadyPromise.then(bootLoader, bootLoader);
+        } else {
+          bootLoader();
+        }
+      })();
+    </script>
   </body>
 </html>

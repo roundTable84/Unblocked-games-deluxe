@@ -158,9 +158,12 @@ export function GamePlayerStage({ game, onBack }) {
               ref={iframeRef}
               src={runtimeIframeSrc}
               title={parsed.attrs.title}
-              allow={parsed.attrs.allow}
-              allowFullScreen
-              loading={parsed.attrs.loading}
+              allow={
+                parsed.attrs.allow === 'fullscreen; autoplay'
+                  ? 'fullscreen; autoplay; gamepad; accelerometer; gyroscope'
+                  : parsed.attrs.allow
+              }
+              loading="eager"
               onLoad={() => {
                 setIframeLoaded(true);
                 iframeRef.current?.focus();
